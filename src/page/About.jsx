@@ -1,366 +1,219 @@
-// src/pages/About.jsx
-import React from "react";
-import Timeline from "../components/Timeline";
-import {
-  Eye,
-  Target,
-  Heart,
-  ShieldCheck,
-  UserRound,
+import React, { useEffect, useState } from 'react';
+import { motion, useAnimation } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import { 
+  ChevronDown, 
+  Quote, 
+  Instagram, 
+  Facebook, 
+  Twitter, 
+  Linkedin, 
+  ArrowRight,
   Globe,
-  Quote,
-  Star,
-} from "lucide-react";
+  Award,
+  Store,
+  Layers
+} from 'lucide-react';
 
-function About() {
+// --- Sub-Components ---
+
+const StatCounter = ({ target, label }) => {
+  const [count, setCount] = useState(0);
+  const { ref, inView } = useInView({ triggerOnce: true });
+
+  useEffect(() => {
+    if (inView) {
+      let start = 0;
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += increment;
+        if (start >= target) {
+          setCount(target);
+          clearInterval(timer);
+        } else {
+          setCount(Math.ceil(start));
+        }
+      }, 16);
+      return () => clearInterval(timer);
+    }
+  }, [inView, target]);
+
   return (
-    <div className="mt-1">
-      <div className="p-8 border border-gray-400 bg-gray-200 mb-3 w-[90%] m-auto rounded-xl ">
-        <div className="flex justify-between gap-10 p-8">
-          <div className="bg-gray-300 p-10 rounded-2xl shadow-2xl shadow-gray-700">
-            <div className=" w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center  mb-4">
-              {/* <Clock4 /> */}
-              <Target />
-            </div>
-            <h1 className="text-4xl font-bold mt-3 mb-5">Our Mission</h1>
-            <p className="text-lg p-2">
-              To democratize education by providing accessible, affordable, and
-              high-quality learning experiences that empower individuals to
-              achieve their personal and professional goals. We believe everyone
-              deserves the opportunity to learn and grow, regardless of their
-              background or location.
-            </p>
-          </div>
-          <div className="bg-gray-400 p-10 rounded-2xl shadow-2xl shadow-gray-700">
-            <div className=" w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center  mb-4">
-              {/* <Clock4 /> */}
-              <Eye />
-            </div>
-            <h1 className="text-4xl font-bold mt-3 mb-5">Our Vision</h1>
-            <p className="text-lg p-2">
-              To become the world's most trusted online learning platform, where
-              millions of learners connect with expert instructors to master new
-              skills, advance their careers, and transform their lives. We
-              envision a future where quality education knows no boundaries.
-            </p>
-          </div>
-        </div>
-        {/* ----Our Story--- */}
-        <div className="mt-40 mb-20">
-          <h1 className="text-center font-bold text-4xl">Our Story</h1>
-          <div className="w-[80%] m-auto ">
-            <p className="mt-10 text-xl">
-              ETEC Center is a leading IT training institute established to
-              provide high-quality education in web development, mobile
-              applications, and modern technology skills. Since its founding in
-              2017, the center has helped students and professionals gain
-              practical knowledge and hands-on experience in the IT industry.
-              Under the leadership of Director Heng Pheakna and Vice Director
-              Kung Norasmey, ETEC Center focuses on delivering excellent
-              training while maintaining advanced IT systems. The team,
-              including skilled developers like Srin Nalen, ensures modern,
-              functional, and user-friendly solutions for students, staff, and
-              visitors. © 2025 ETEC Center
-            </p>
-          </div>
-        </div>
+    <div ref={ref} className="p-8 border border-neutral-800 bg-white/5 backdrop-blur-sm hover:border-white transition-all duration-500 text-center group ">
+      <div className="text-5xl font-serif mb-2 group-hover:scale-110 transition-transform">{count}</div>
+      <div className="text-xs tracking-widest uppercase text-neutral-400">{label}</div>
+    </div>
+  );
+};
+
+const TeamCard = ({ name, role, desc, img }) => (
+  <div className="group h-[400px] [perspective:1000px] cursor-pointer">
+    <div className="relative h-full w-full transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+      {/* Front */}
+      <div className="absolute inset-0">
+        <img src={img} alt={name} className="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 rounded-sm" />
       </div>
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Timeline />
-      </div>
-      <div className="mt-30 bg-gray-50 p-2">
-        <h1 className="text-center text-4xl font-bold mt-20">
-          Our Core Values
-        </h1>
-        <p className=" text-center w-[50%] pt-10 m-auto text-xl ">
-          {" "}
-          These principles guide everything we do and shape our commitment to
-          our students.
-        </p>
-      </div>
-      <div className="mt-20 w-[80%] m-auto ">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-30">
-          <div className="text-center shadow-xl  rounded-2xl p-5 hover:shadow-2xl shadow-gray-700">
-            <div className=" w-16 h-16  text-blue-700 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 mt-6">
-              {/* <UserRound /> */}
-              <Heart size={40} />
-            </div>
-            <h3 className="font-bold text-xl mb-2"> Passion for Learning</h3>
-            <p className=" text-gray-600 text-lg mt-5 ">
-              {" "}
-              We believe education transforms lives and opens doors to endless
-              possibilities.
-            </p>
-          </div>
-          <div className="text-center shadow-xl  rounded-2xl p-5 hover:shadow-2xl shadow-gray-700">
-            <div className=" w-16 h-16 text-blue-700 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 mt-6">
-              {/* <Clock4 /> */}
-              <UserRound size={40} />
-            </div>
-            <h3 className="font-bold text-xl mb-2"> Student-Centered</h3>
-            <p className=" text-gray-600 text-lg mt-5">
-              {" "}
-              Every decision we make puts our students first, ensuring the best
-              learning experience.
-            </p>
-          </div>
-          <div className="text-center shadow-xl  rounded-2xl p-5 hover:shadow-2xl shadow-gray-700">
-            <div className=" w-16 h-16 text-blue-700 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 mt-6">
-              <ShieldCheck size={40} />
-            </div>
-            <h3 className="font-bold text-xl mb-2"> Quality Excellence</h3>
-            <p className=" text-gray-600 text-lg mt-5">
-              {" "}
-              We maintain the highest standards in course content, instruction,
-              and support.
-            </p>
-          </div>
-          <div className="text-center shadow-xl rounded-2xl p-5 hover:shadow-2xl shadow-gray-700">
-            <div className=" w-16 h-16 text-blue-700 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 mt-6">
-              {/* <Headset /> */}
-              <Globe size={40} />
-            </div>
-            <h3 className="font-bold text-xl mb-2">Global Community</h3>
-            <p className=" text-gray-600 text-lg mt-5">
-              {" "}
-              Building a diverse, inclusive community of learners from around
-              the world.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="mt-30 bg-gray-50 p-2">
-        <h1 className="text-center text-4xl font-bold mt-20">Meet Our Team</h1>
-        <p className=" text-center w-[50%] text-gray-500 pt-5 m-auto text-xl mb-15 ">
-          {" "}
-          Passionate professionals dedicated to transforming online education.
-        </p>
-      </div>
-      <div className="mt-15  w-[80%] m-auto ">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
-          <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden">
-            <div className="h-80 flex items-center justify-center w-full">
-              <img
-                className="w-full"
-                src="https://etec-system.42web.io/assets/lokru.png"
-                alt=""
-              />
-            </div>
-            <div className="p-6 text-center mt-10 mb-10">
-              <h3 className="text-xl font-bold text-gray-900 mb-1">
-                {" "}
-                HENG PHEAKNA
-              </h3>
-              <p className="text-blue-600 font-semibold mb-3"> Director</p>
-              <p className="text-gray-600 text-sm">
-                {" "}
-                15+ years in education technology
-              </p>
-            </div>
-          </div>
-          <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden">
-            <div className="h-80 flex items-center justify-center w-full">
-              <img
-                className="w-full"
-                src="https://etec-system.42web.io/assets/mimg.png"
-                alt=""
-              />
-            </div>
-            <div className="p-6 text-center mt-10 mb-10">
-              <h3 className="text-xl font-bold text-gray-900 mb-1">
-                {" "}
-                Kung Norasmey
-              </h3>
-              <p className="text-blue-600 font-semibold mb-3"> Vice Director</p>
-              <p className="text-gray-600 text-sm">
-                {" "}
-                Former software architect at tech giants
-              </p>
-            </div>
-          </div>
-          <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden">
-            <div className="h-80 flex items-center justify-center w-full">
-              <img
-                className="w-full"
-                src="https://etec-system.42web.io/assets/nalen.png"
-                alt=""
-              />
-            </div>
-            <div className="p-6 text-center mt-10 mb-10">
-              <h3 className="text-xl font-bold text-gray-900 mb-1">
-                {" "}
-                Srin Nalen
-              </h3>
-              <p className="text-blue-600 font-semibold mb-3">Web Developer</p>
-              <p className="text-gray-600 text-sm">
-                {" "}
-                Former software architect at tech giants
-              </p>
-            </div>
-          </div>
-          <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden">
-            <div className="h-80 flex items-center justify-center w-full">
-              <img
-                className="w-full"
-                src="https://etec-elearning.vercel.app/assets/dev-darith-DghgE6Pg.jpg"
-                alt=""
-              />
-            </div>
-            <div className="p-6 text-center mt-10 mb-10">
-              <h3 className="text-xl font-bold text-gray-900 mb-1">
-                {" "}
-                Ven ChanDarith
-              </h3>
-              <p className="text-blue-600 font-semibold mb-3">Web Developer</p>
-              <p className="text-gray-600 text-sm">
-                {" "}
-                Expert in digital marketing strategy Former software architect
-                at tech giants
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="bg-gray-200 mt-10 rounded-2xl">
-          <div className="p-5">
-            <h1 className="text-center font-bold text-4xl text-gray-700 mt-5">
-              What Our Students Say
-            </h1>
-            <p className="text-center p-3 text-lg mt-3 text-gray-600">
-              Real feedback from real students who transformed their careers
-              with us.
-            </p>
-          </div>
-          <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20 p-4">
-            {/* ========Card1============ */}
-            <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden p-5">
-              <div className="bg-white p-8 rounded-xl  text-blue-800">
-                <Quote size={50} />
-              </div>
-
-              <p className="text-gray-600 mb-6 text-lg italic">
-                {" "}
-                LearnHub really kickstarted my career! The courses are clear,
-                practical, and the instructors actually care about your growth.
-                Couldn't recommend it more!
-              </p>
-              <div className="flex items-center space-x-4">
-                <div className="text-4xl">
-                  <img
-                    className="w-24 h-24  "
-                    src="https://i.pinimg.com/736x/60/a1/71/60a1719d559469dbb6bfa1b6d0890e5e.jpg"
-                    alt=""
-                  />
-                </div>
-
-                <div className="">
-                  <div className="font-bold text-gray-900"> Alex Thompson</div>
-                  <div className="text-sm text-gray-600">
-                    {" "}
-                    Software Developer
-                  </div>
-                </div>
-              </div>
-              <div className=" flex space-x-1 mt-4 ">
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-              </div>
-            </div>
-            {/* ========Card1============ */}
-            <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden p-5">
-              <div className="bg-white p-8 rounded-xl  text-blue-800">
-                <Quote size={50} />
-              </div>
-
-              <p className="text-gray-600 mb-6 text-lg italic">
-                {" "}
-                Taking courses here was hands-down the best decision for my
-                career. The content is engaging, and the support team feels like
-                part of the journey.
-              </p>
-              <div className="flex items-center space-x-4">
-                <div className="text-4xl">
-                  <img
-                    className="w-24 h-24  "
-                    src="https://i.pinimg.com/736x/c4/d4/af/c4d4afa5d0bcdb35110c71d5adb7a8d7.jpg"
-                    alt=""
-                  />
-                </div>
-
-                <div className="">
-                  <div className="font-bold text-gray-900"> Maria Garcia</div>
-                  <div className="text-sm text-gray-600"> UX Designer</div>
-                </div>
-              </div>
-              <div className=" flex space-x-1 mt-4">
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-              </div>
-            </div>
-            {/* ========Card1============ */}
-            <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden p-5">
-              <div className="bg-white p-8 rounded-xl  text-blue-800">
-                <Quote size={50} />
-              </div>
-
-              <p className="text-gray-600 mb-6 text-lg italic">
-                {" "}
-                I love that I can learn at my own pace. The platform is
-                intuitive, the lessons are practical, and I've already started
-                applying what I learned at work!
-              </p>
-              <div className="flex items-center space-x-4">
-                <div className="text-4xl">
-                  <img
-                    className="w-24 h-24  "
-                    src="https://i.pinimg.com/1200x/55/06/62/55066253d0d056c690cfb49f4f91ff82.jpg"
-                    alt=""
-                  />
-                </div>
-
-                <div className="">
-                  <div className="font-bold text-gray-900"> James Wilson</div>
-                  <div className="text-sm text-gray-600">
-                    {" "}
-                    Marketing Manager
-                  </div>
-                </div>
-              </div>
-              <div className=" flex space-x-1 mt-4">
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-                <Star className="text-yellow-400 fill-yellow-400" />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="mt-10 mb-20">
-          <div className="py-16 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-              <h1 className="font-bold text-5xl text-center p-4 text-white ">
-                Join Our Growing Community
-              </h1>
-              <p className="text-center text-xl mt-3 mb-10 text-white">
-                Start your learning journey today and become part of something
-                amazing.
-              </p>
-              <button className=" px-8 py-4 bg-white text-blue-600 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-lg">
-                {" "}
-                Get Started Now
-              </button>
-            </div>
-          </div>
+      {/* Back */}
+      <div className="absolute inset-0 h-full w-full bg-white text-black [backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col items-center justify-center p-6 text-center">
+        <h3 className="text-2xl font-serif mb-1">{name}</h3>
+        <p className="text-sm font-bold mb-4">{role}</p>
+        <p className="text-sm text-neutral-600 mb-6">{desc}</p>
+        <div className="flex gap-4">
+          <Instagram size={20} className="hover:text-neutral-500 cursor-pointer" />
+          <Linkedin size={20} className="hover:text-neutral-500 cursor-pointer" />
         </div>
       </div>
     </div>
+  </div>
+);
+
+// --- Main Page ---
+
+export default function AboutPage() {
+  return (
+    <div className="bg-black text-white font-sans selection:bg-white selection:text-black mt-[-80px]">
+      
+      {/* 1. HERO SECTION */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <video 
+          autoPlay muted loop playsInline 
+          className="absolute inset-0 w-full h-full object-cover z-0 opacity-60"
+        >
+          <source src="https://player.vimeo.com/external/370331468.sd.mp4?s=1c4c3a3b6e8e8a5d5f5d5e5d5e5d5e5d&profile_id=139" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80 z-10" />
+        
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.5 }}
+          className="relative z-20 text-center px-4"
+        >
+          <h1 className="text-6xl md:text-9xl font-serif tracking-[0.2em] uppercase mb-6">The Essence</h1>
+          <p className="text-lg md:text-xl tracking-[0.5em] font-light">ESTABLISHED 2024 · PARIS</p>
+        </motion.div>
+
+        <motion.div 
+          animate={{ y: [0, 20, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="absolute bottom-10 z-20"
+        >
+          <ChevronDown size={40} strokeWidth={1} />
+        </motion.div>
+      </section>
+
+      {/* 2. STATS SECTION */}
+      <section className="py-20 px-6 border-y border-neutral-900">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+          <StatCounter target={50} label="Collections" />
+          <StatCounter target={120} label="Boutiques" />
+          <StatCounter target={30} label="Awards" />
+          <StatCounter target={15} label="Countries" />
+        </div>
+      </section>
+
+      {/* 3. TIMELINE SECTION */}
+      <section className="py-24 px-6 bg-[#050505]">
+        <h2 className="text-4xl md:text-5xl font-serif text-center mb-20 relative after:content-[''] after:block after:w-24 after:h-px after:bg-white after:mx-auto after:mt-6">Our Journey</h2>
+        
+        <div className="max-w-4xl mx-auto relative">
+          <div className="absolute left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-transparent via-neutral-700 to-transparent hidden md:block" />
+          
+          {[
+            { year: "2020", title: "The Beginning", text: "Founded in a small atelier in Paris with just 3 artisans and a dream." },
+            { year: "2022", title: "First Collection", text: "Debut collection 'Noir' sells out in 48 hours, catching international eyes." },
+            { year: "2024", title: "Global Expansion", text: "Opening flagship stores in Tokyo, New York, and Milan." },
+            { year: "2025", title: "Future Forward", text: "Recognized as one of the most ethical fashion brands worldwide." }
+          ].map((item, idx) => (
+            <motion.div 
+              key={idx}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className={`flex flex-col md:flex-row items-center justify-between mb-16 last:mb-0 ${idx % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}
+            >
+              <div className="text-6xl font-serif font-bold opacity-20 md:w-[200px] text-center outline-text">{item.year}</div>
+              <div className="md:w-[40%] p-8 bg-neutral-900 border border-neutral-800 hover:border-white transition-colors">
+                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                <p className="text-neutral-400 leading-relaxed">{item.text}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. TEAM SECTION */}
+      <section className="py-24 px-6">
+        <h2 className="text-4xl md:text-5xl font-serif text-center mb-20">The Artisans</h2>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+          <TeamCard 
+            name="Elena Noir" role="Creative Director" desc="20 years of couture experience"
+            img="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+          />
+          <TeamCard 
+            name="Marcus Chen" role="Master Tailor" desc="3rd generation tailor"
+            img="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80"
+          />
+          <TeamCard 
+            name="Sofia Laurent" role="Sustainability Head" desc="Eco-innovation pioneer"
+            img="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80"
+          />
+        </div>
+      </section>
+
+      {/* 5. PARALLAX GALLERY */}
+      <section className="py-24 bg-[#0a0a0a]">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-4 px-4">
+          {[
+            { img: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2", title: "Atelier Paris" },
+            { img: "https://images.unsplash.com/photo-1445205170230-053b83016050", title: "Fabric Research" },
+            { img: "https://images.unsplash.com/photo-1469334031218-e382a71b716b", title: "Runway Show" },
+            { img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d", title: "Campaign" }
+          ].map((item, idx) => (
+            <div key={idx} className="relative h-[500px] overflow-hidden group">
+              <img 
+                src={`${item.img}?auto=format&fit=crop&w=800&q=80`} 
+                alt={item.title} 
+                className="w-full h-full object-cover grayscale contrast-125 group-hover:scale-110 group-hover:grayscale-0 transition-all duration-[1.5s]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                <h3 className="text-xl font-serif">{item.title}</h3>
+                <p className="text-sm text-neutral-400">View Collection</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. TESTIMONIALS */}
+      <section className="py-24 px-6 bg-neutral-900/50">
+        <div className="max-w-3xl mx-auto text-center">
+          <Quote size={50} className="mx-auto mb-8 text-neutral-700" />
+          <p className="text-2xl md:text-3xl font-serif italic leading-relaxed mb-10">
+            "FashionStore doesn't just create clothes; they create wearable art. The attention to detail is unparalleled."
+          </p>
+          <div className="flex items-center justify-center gap-4">
+            <img 
+              src="https://images.unsplash.com/photo-1494790108777-766fd1f4f38c?auto=format&fit=crop&w=200&q=80" 
+              className="w-16 h-16 rounded-full grayscale" 
+              alt="Avatar"
+            />
+            <div className="text-left">
+              <h4 className="font-bold">Isabelle Moreau</h4>
+              <p className="text-sm text-neutral-500">Fashion Editor, Vogue</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Custom Styles for text stroke */}
+      <style jsx>{`
+        .outline-text {
+          -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+          color: transparent;
+        }
+      `}</style>
+    </div>
   );
 }
-
-export default About;

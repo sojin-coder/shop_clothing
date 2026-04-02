@@ -1,60 +1,136 @@
 import React, { useState } from "react";
-import { Home, User, Settings, Mail, Info, Menu, X } from "lucide-react";
+import { Search, ShoppingCart, ChevronDown, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const Header = () => {
+export default function Navbar() {
+  const [openSearch, setOpenSearch] = useState(false);
   const [open, setOpen] = useState(false);
 
-  // ១. ដាក់ទិន្នន័យម៉ឺនុយក្នុង Array
-  const menus = [
-    { name: "Home", to: "/", icon: <Home size={20} /> },
-    { name: "About", to: "/about", icon: <User size={20} /> },
-    { name: "Services", to: "/services", icon: <Settings size={20} /> },
-    { name: "Contact", to: "/contact", icon: <Mail size={20} /> },
-    { name: "Info", to: "/info", icon: <Info size={20} /> },
-  ];
-
   return (
-    <nav className="shadow-md bg-white fixed w-full z-50">
-      <div className="max-w-6xl mx-auto flex justify-between items-center h-16 px-4">
-        
-        {/* LOGO */}
-        <img src="https://etec-system.42web.io/assets/etec.png" className="w-16" alt="Logo" />
+    <>
+      <nav className="w-full bg-[#1e1e1e] text-white p-4 sticky top-0 z-100">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
 
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-6 font-medium">
-          {menus.map((m) => (
-            <li key={m.name}>
-              <Link to={m.to} className="flex items-center gap-2 hover:text-blue-600 transition">
-                {m.icon} {m.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
+          {/* Left Menu */}
+          <ul className="flex items-center gap-6 text-sm">
 
-        {/* Toggle Button (Mobile) */}
-        <button className="md:hidden" onClick={() => setOpen(!open)}>
-          {open ? <X size={28} /> : <Menu size={28} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {open && (
-        <div className="md:hidden bg-white border-t py-4">
-          {menus.map((m) => (
-            <Link
-              key={m.name}
-              to={m.to}
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-4 px-6 py-3 hover:bg-blue-50"
-            >
-              {m.icon} {m.name}
+            <Link to="/" className="hover:text-red-500">
+              Home
             </Link>
-          ))}
+
+            {/* Product Dropdown */}
+            <li className="relative">
+
+              <div
+                onClick={() => setOpen(!open)}
+                className="flex items-center gap-1 cursor-pointer hover:text-red-500"
+              >
+                Product <ChevronDown size={16} />
+              </div>
+
+              {open && (
+                <div className="absolute top-full left-0 mt-2 bg-white text-black rounded-md shadow-lg w-40 z-20">
+
+                  <ul className="py-2">
+
+                    <Link to="/category/man" onClick={() => setOpen(false)}>
+                      <li className="px-4 py-2 hover:bg-red-500 hover:text-white cursor-pointer">
+                        Men
+                      </li>
+                    </Link>
+
+                    <Link to="/category/woman" onClick={() => setOpen(false)}>
+                      <li className="px-4 py-2 hover:bg-red-500 hover:text-white cursor-pointer">
+                        Women
+                      </li>
+                    </Link>
+
+                    <Link to="/category/accessories" onClick={() => setOpen(false)}>
+                      <li className="px-4 py-2 hover:bg-red-500 hover:text-white cursor-pointer">
+                        Accessories
+                      </li>
+                    </Link>
+
+                  </ul>
+
+                </div>
+              )}
+
+            </li>
+
+            <Link to="/about" className="hover:text-red-500">
+              About Us
+            </Link>
+
+            <Link to="/contact" className="hover:text-red-500">
+              Contact
+            </Link>
+
+          </ul>
+
+          {/* Center Logo */}
+          <Link to="/">
+            <h1 className="text-2xl font-bold tracking-wide cursor-pointer">
+              FashionStore
+            </h1>
+          </Link>
+
+          {/* Right Menu */}
+          <div className="flex items-center gap-6 text-sm">
+
+            <Link to="/login" className="hover:text-red-500">
+              Login
+            </Link>
+
+            <Link to="/register" className="hover:text-red-500">
+              Register
+            </Link>
+
+            <Search
+              size={18}
+              className="cursor-pointer hover:text-red-500"
+              onClick={() => setOpenSearch(true)}
+            />
+
+            <ShoppingCart
+              size={18}
+              className="cursor-pointer hover:text-red-500"
+            />
+
+          </div>
+
+        </div>
+      </nav>
+
+      {/* Search Popup */}
+      {openSearch && (
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+
+          <div className="bg-white rounded-lg p-6 w-[400px] relative">
+
+            <X
+              className="absolute right-4 top-4 cursor-pointer"
+              onClick={() => setOpenSearch(false)}
+            />
+
+            <h2 className="text-xl font-semibold mb-4 text-center text-black">
+              Search Product
+            </h2>
+
+            <input
+              type="text"
+              placeholder="Search here..."
+              className="w-full border p-3 rounded focus:outline-none focus:border-red-500"
+            />
+
+            <button className="mt-4 w-full bg-red-500 text-white py-2 rounded hover:bg-red-600">
+              Search
+            </button>
+
+          </div>
+
         </div>
       )}
-    </nav>
+    </>
   );
-};
-
-export default Header;
+}

@@ -1,114 +1,116 @@
-import React from 'react'
-import {Facebook,Twitter ,Instagram,Linkedin,Youtube,MapPin ,Phone,Mail} from "lucide-react"
+import React from "react";
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  Mail,
+  Phone,
+  Send,
+  MapPin,
+  HelpCircle,
+  FileText,
+  Shield,
+} from "lucide-react";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-gray-800 text-gray-50 ">
-      <div className="w-full md:w-4/5 m-auto p-5 grid gap-6 
-                      md:grid-cols-2 
-                      lg:grid-cols-3 
-                      xl:grid-cols-4">
+    <footer className="bg-black text-white pt-12 pb-6 px-6">
+      <div className="max-w-7xl mx-auto">
 
-        {/* Logo & Name */}
-        <div>
-          <div className="flex gap-2 items-center">
-            <img
-              src="https://etec-system.42web.io/assets/etec.png"
-              className="w-14 rounded-2xl"
-              alt="ETEC Logo"
-            />
-            <h1 className="font-bold text-2xl">ECTE Center</h1>
+        {/* Top Section */}
+        <div className="grid md:grid-cols-4 gap-10">
+
+          {/* Logo */}
+          <div>
+            <h1 className="text-2xl font-bold mb-4">FashionStore</h1>
+            <p className="text-neutral-500 text-sm leading-relaxed">Redefining luxury through ethical craftsmanship since 2024.</p>
           </div>
-          <p className="text-sm text-gray-400 mt-3">
-           Empowering learners worldwide with high-quality online courses. Learn new skills, advance your career, and achieve your goals.
-          </p>
-           <p className="text-gray-400 flex gap-3 items-center p-2"><MapPin size={20} /> Phnom Penh</p>
-          <p className="text-gray-400 flex gap-3 items-center p-2"><Phone size={20} /> 012 345 678</p>
-          <p className="text-gray-400 flex gap-3 items-center p-2"><Mail  size={20}/> info@ecte.com</p>
+
+          {/* Follow Us */}
+          <div>
+            <h2 className="font-semibold mb-4">Follow Us</h2>
+
+            <ul className="space-y-3 text-gray-300">
+              <li className="flex items-center gap-2 hover:text-white cursor-pointer">
+                <Instagram size={18}/> TikTok
+              </li>
+
+              <li className="flex items-center gap-2 hover:text-white cursor-pointer">
+                <Instagram size={18}/> Instagram
+              </li>
+
+              <li className="flex items-center gap-2 hover:text-white cursor-pointer">
+                <Twitter size={18}/> Twitter
+              </li>
+
+              <li className="flex items-center gap-2 hover:text-white cursor-pointer">
+                <Facebook size={18}/> Facebook
+              </li>
+            </ul>
+          </div>
+
+          {/* Customer Services */}
+          <div>
+            <h2 className="font-semibold mb-4">CUSTOMER SERVICES</h2>
+
+            <ul className="space-y-3 text-gray-300">
+              <li className="flex items-center gap-2 hover:text-white cursor-pointer">
+                <HelpCircle size={18}/> Online exchange policy
+              </li>
+
+              <li className="flex items-center gap-2 hover:text-white cursor-pointer">
+                <FileText size={18}/> Privacy Policy
+              </li>
+
+              <li className="flex items-center gap-2 hover:text-white cursor-pointer">
+                <Shield size={18}/> FAQs & guides
+              </li>
+
+              <li className="flex items-center gap-2 hover:text-white cursor-pointer">
+                <MapPin size={18}/> Find a store
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h2 className="font-semibold mb-4">Contact Us</h2>
+
+            <ul className="space-y-3 text-gray-300">
+              <li className="flex items-center gap-2">
+                <Mail size={18}/> info@gmail.com
+              </li>
+
+              <li className="flex items-center gap-2">
+                <Phone size={18}/> +855 123 456
+              </li>
+
+              <li className="flex items-center gap-2">
+                <Send size={18}/> Telegram
+              </li>
+            </ul>
+          </div>
+
         </div>
 
-        {/* Column 2 */}
-        <div>
-          <h2 className="font-semibold text-lg mb-3">Quick Links</h2>
-          <ul className="space-y-2 text-gray-400">
-            <li className="hover:text-white cursor-pointer">Home</li>
-            <li className="hover:text-white cursor-pointer">Courses</li>
-            <li className="hover:text-white cursor-pointer">About</li>
-            <li className="hover:text-white cursor-pointer">Blog</li>
-            <li className="hover:text-white cursor-pointer">Instructors</li>
-            <li className="hover:text-white cursor-pointer">Contact</li>
-          </ul>
+        {/* Payment */}
+        <div className="mt-10">
+          <h2 className="mb-4 text-lg">We Accept</h2>
+
+          <div className="flex flex-wrap gap-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/ABA_logo.svg" className="h-8"/>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" className="h-8"/>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" className="h-8"/>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/UnionPay_logo.svg" className="h-8"/>
+          </div>
         </div>
 
-        {/* Column 3 */}
-        <div>
-          <h2 className="font-semibold text-lg mb-3">Categories</h2>
-         <p className="hover:text-white cursor-pointer">Web Development</p>
-            <p className="hover:text-white cursor-pointer">Mobile Development</p>
-            <p className="hover:text-white cursor-pointer">Design</p>
-            <p className="hover:text-white cursor-pointer">Marketing</p>
-            <p className="hover:text-white cursor-pointer">Business</p>
-            <p className="hover:text-white cursor-pointer">Marketing</p>
-            <p className="hover:text-white cursor-pointer">Data Science</p>
-        </div>
-
-        {/* Column 4 */}
-        <div>
-          <h2 className="font-semibold text-lg mb-3">Support</h2>
-           <p className="hover:text-white cursor-pointer">Help Center</p>
-           <p className="hover:text-white cursor-pointer">Terms of Service</p>
-           <p className="hover:text-white cursor-pointer">Privacy Policy</p>
-           <p className="hover:text-white cursor-pointer">Refund Policy</p>
-           <p className="hover:text-white cursor-pointer">FAQ</p>
-           <p className="hover:text-white cursor-pointer">Career</p>
-           <h4 className="hover:text-white cursor-pointer">Subscribe to Newsletter</h4>
-         <div className="flex gap-2.5 mt-2.5">
-            <input type="text" className="border border-b-blue-700 py-1.5 px-4 focus:outline" placeholder='Enter your Email...' />
-            <button className="bg-blue-700 px-3.5 py-2 ">Submit</button>
-         </div>
-            
+        {/* Bottom */}
+        <div className="border-t border-gray-700 mt-10 pt-4 text-center text-gray-400 text-sm">
+          @FashionStore All right reserved
         </div>
 
       </div>
-
-      {/* Bottom */}
-      <div className="flex justify-around mt-5 p-5  border-t-2 border-gray-700">
-         <div className="text-center text-sm text-gray-400 py-4 mt-2">
-             © 2026 ECTE Center. All rights reserved.
-        </div>
-        <div className="flex gap-5 items-center mt-2">
-          <div className="w-12 h-12 bg-gray-600  rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-blue-600 ">
-            <Facebook />
-          </div>
-          <div className="w-12 h-12 bg-gray-600  rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-blue-600">
-            <Twitter />
-          </div>
-          <div className="w-12 h-12 bg-gray-600  rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-blue-600">
-           <Instagram />
-          </div>
-          <div className="w-12 h-12 bg-gray-600  rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-blue-600">
-             <Linkedin />
-
-          </div>
-          <div className=" w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-blue-600">
-             <Youtube />
-
-          </div>
-    
-        </div>
-        <div className="flex gap-5 items-center mt-2">
-          <p>We Accept:</p>
-          <div className="p-2 rounded-sm bg-gray-600">VISA</div>
-          <div className="p-2 rounded-sm bg-gray-600">MC</div>
-          <div className="p-2 rounded-sm bg-gray-600">AMEX</div>
-
-
-        </div>
-        
-      </div>
-      
     </footer>
-  )
+  );
 }
-
-export default Footer
